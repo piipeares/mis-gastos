@@ -111,12 +111,12 @@ export default function Home() {
             <p className="text-zinc-400 mt-1">Control de gastos inteligente</p>
           </div>
            
-          {/* Disponible y Balance Editables */}
-          <div className="flex gap-4 w-full md:w-auto">
+          {/* Disponible y Balance Editables - flex-col en mobile para que no se desalineen */}
+          <div className="flex flex-col md:flex-row gap-4 w-full md:w-auto">
             {/* Disponible para Gastar (Violeta) */}
             <Card className="border-violet-500/30 bg-zinc-900 flex-1 md:flex-none">
               <CardHeader className="pb-2">
-                <CardTitle className="text-violet-400 text-sm flex items-center gap-2">
+                <CardTitle className="text-violet-400 text-xs md:text-sm flex items-center gap-2">
                   <PiggyBank className="h-4 w-4" />
                   Disponible para Gastar
                 </CardTitle>
@@ -124,13 +124,13 @@ export default function Home() {
               <CardContent>
                 {isEditingAvailable ? (
                   <div className="flex gap-2 items-center">
-                    <NumberInput
-                      value={availableInput}
-                      onValueChange={setAvailableInput}
-                      placeholder="0"
-                      className="w-32"
-                      autoFocus
-                    />
+                      <NumberInput
+                        value={availableInput}
+                        onValueChange={setAvailableInput}
+                        placeholder="0"
+                        className="w-full min-w-0"
+                        autoFocus
+                      />
                     <Button size="sm" onClick={handleSetAvailable} className="bg-violet-600 hover:bg-violet-700">
                       OK
                     </Button>
@@ -144,7 +144,7 @@ export default function Home() {
                     onClick={() => setIsEditingAvailable(true)}
                   >
                     <p className="text-xl font-bold text-violet-400">
-                      ${monthlyConfig ? monthlyConfig.available.toLocaleString('es-AR') : 'No seteado'}
+                      {monthlyConfig ? `$${monthlyConfig.available.toLocaleString('es-AR')}` : 'No seteado'}
                     </p>
                     <p className="text-xs text-zinc-500">Click para editar</p>
                   </div>
@@ -155,7 +155,7 @@ export default function Home() {
             {/* Balance Actual Editable (Naranja) */}
             <Card className="border-orange-500/30 bg-zinc-900 flex-1 md:flex-none">
               <CardHeader className="pb-2">
-                <CardTitle className="text-orange-400 text-sm flex items-center gap-2">
+                <CardTitle className="text-orange-400 text-xs md:text-sm flex items-center gap-2">
                   <Wallet className="h-4 w-4" />
                   Balance
                 </CardTitle>
@@ -163,13 +163,13 @@ export default function Home() {
               <CardContent>
                 {isEditingBalance ? (
                   <div className="flex gap-2 items-center">
-                    <NumberInput
-                      value={balanceAdjustment}
-                      onValueChange={setBalanceAdjustment}
-                      placeholder="Nuevo Balance"
-                      className="w-40"
-                      autoFocus
-                    />
+                      <NumberInput
+                        value={balanceAdjustment}
+                        onValueChange={setBalanceAdjustment}
+                        placeholder="Nuevo Balance"
+                        className="w-full min-w-0"
+                        autoFocus
+                      />
                     <Button size="sm" onClick={handleAdjustBalance} className="bg-orange-600 hover:bg-orange-700">
                       OK
                     </Button>

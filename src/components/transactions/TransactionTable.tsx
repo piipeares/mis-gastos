@@ -97,8 +97,8 @@ export function TransactionTable({
         </Button>
       </div>
 
-      {/* Table */}
-      <div className="rounded-lg border border-violet-500/20 bg-zinc-900 overflow-hidden">
+      {/* Table - overflow-x-auto en mobile para que se vea el icono de borrar */}
+      <div className="rounded-lg border border-violet-500/20 bg-zinc-900 overflow-x-auto">
         <Table>
           <TableHeader>
             <TableRow className="border-violet-500/20 hover:bg-transparent">

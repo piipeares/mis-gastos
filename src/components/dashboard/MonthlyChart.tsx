@@ -84,10 +84,11 @@ export function MonthlyChart({ transactions }: MonthlyChartProps) {
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Chart - Altura fija 200px, SIN ResponsiveContainer ni hover */}
-        <div style={{ width: '100%', height: 200 }} className="mt-4">
+        {/* overflow-x-auto para que scrollee en mobile sin romper la página */}
+        <div className="w-full overflow-x-auto" style={{ height: 200 }}>
             <BarChart 
               data={months} 
-              width={800} 
+              width={Math.min(800, Math.max(300, months.length * 80))} // responsive: escalable, max 800px
               height={200} 
               barGap={4} 
               margin={{ top: 5, right: 20, left: 0, bottom: 5 }}

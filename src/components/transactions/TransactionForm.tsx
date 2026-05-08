@@ -164,7 +164,7 @@ export function TransactionForm({ onAddTransaction }: TransactionFormProps) {
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="bg-zinc-800 border-zinc-700 text-zinc-100"
+              className="bg-zinc-800 border-zinc-700 text-zinc-100 [color-scheme:dark]"
               required
             />
           </div>
