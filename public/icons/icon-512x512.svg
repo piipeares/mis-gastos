@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="80" fill="#09090b"/>
+  <text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" font-size="180" fill="#9b5de4">$</text>
+  <text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" font-size="60" fill="#ff9f1c">Mis Gastos</text>
+</svg>
